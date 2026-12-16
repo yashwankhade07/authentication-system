@@ -1,0 +1,186 @@
+.dashboard-container {
+    min-height: 100vh;
+    background: #0e0c10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Background Glow */
+
+.dashboard-glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.22;
+    animation: float 8s ease-in-out infinite alternate;
+}
+
+.glow-one {
+    background: #ff7139;
+    top: -100px;
+    left: -100px;
+}
+
+.glow-two {
+    background: #9d4edd;
+    bottom: -100px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(60px, 40px);
+    }
+}
+
+/* Dashboard Card */
+
+.dashboard-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 55px 40px;
+    background: rgba(28, 25, 31, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    backdrop-filter: blur(20px);
+    position: relative;
+    z-index: 2;
+    text-align: center;
+
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+
+    animation: appear 0.8s ease forwards;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Logo */
+
+.dashboard-logo {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #ff8a50, #ff5e3a);
+    border-radius: 19px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    font-size: 32px;
+
+    margin: 0 auto 28px;
+
+    box-shadow: 0 5px 25px rgba(255, 113, 57, 0.3);
+}
+
+/* Welcome Text */
+
+.dashboard-card h1 {
+    color: #fff;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card h1 span {
+    background: linear-gradient(135deg, #ff9b68, #ff5e3a);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dashboard-card p {
+    color: #99939f;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+/* Logout Button */
+
+.logout-btn {
+    width: 100%;
+    height: 53px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: linear-gradient(135deg, #ff8a50, #f45b35);
+
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    box-shadow: 0 6px 20px rgba(255, 104, 57, 0.2);
+}
+
+.logout-btn span {
+    display: inline-block;
+    margin-left: 7px;
+    transition: transform 0.3s ease;
+}
+
+.logout-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 104, 57, 0.35);
+}
+
+.logout-btn:hover span {
+    transform: translateX(5px);
+}
+
+.logout-btn:active {
+    transform: scale(0.98);
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .dashboard-card {
+        padding: 40px 25px;
+    }
+
+    .dashboard-card h1 {
+        font-size: 28px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
